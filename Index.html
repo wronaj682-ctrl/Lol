@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BASQUIAT | A Tribute by Jakub Wrona</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Permanent+Marker&family=Special+Elite&family=Rock+Salt&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --basquiat-black: #1a1a1a;
+            --basquiat-yellow: #fce762;
+            --basquiat-red: #ff3c38;
+            --basquiat-blue: #00bcd4;
+            --paper-bg: #f0e6d2;
+        }
+
+        body {
+            background-color: var(--paper-bg);
+            color: var(--basquiat-black);
+            font-family: 'Special Elite', monospace;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* Texture Overlay to look like canvas/cardboard */
+        .texture-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 50;
+            opacity: 0.15;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Permanent Marker', cursive;
+            text-transform: uppercase;
+        }
+
+        .handwritten {
+            font-family: 'Rock Salt', cursive;
+        }
+
+        /* The Crown Animation */
+        .crown-svg {
+            fill: none;
+            stroke: var(--basquiat-yellow);
+            stroke-width: 15;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            stroke-dasharray: 1000;
+            stroke-dashoffset: 1000;
+            animation: drawCrown 3s ease-out forwards;
+            filter: drop-shadow(4px 4px 0px black);
+        }
+
+        @keyframes drawCrown {
+            to { stroke-dashoffset: 0; }
+        }
+
+        /* Scratchy Text Effect */
+        .scratchy-text {
+            position: relative;
+            display: inline-block;
+        }
+        
+        .scratchy-text::after {
+            content: '';
+            position: absolute;
+            left: -5%;
+            top: 40%;
+            width: 110%;
+            height: 20px;
+            background: var(--basquiat-black);
+            opacity: 0.8;
+            transform: rotate(-2deg);
+            z-index: -1;
+            clip-path: polygon(0% 20%, 5% 0%, 10% 30%, 20% 0%, 30% 20%, 40% 0%, 50% 30%, 60% 0%, 70% 20%, 80% 0%, 90% 30%, 100% 0%, 100% 80%, 90% 100%, 80% 70%, 70% 100%, 60% 70%, 50% 100%, 40% 70%, 30% 100%, 20% 70%, 10% 100%, 0% 80%);
+        }
+
+        /* Polaroid / Collage Styles */
+        .collage-item {
+            transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 10px 10px 0px rgba(0,0,0,0.8);
+            border: 4px solid black;
+            background: white;
+        }
+
+        .collage-item:hover {
+            transform: scale(1.05) rotate(2deg) !important;
+            z-index: 20;
+        }
+
+        /* Scribble Borders */
+        .scribble-box {
+            border: 3px solid transparent;
+            background-image: url("data:image/svg+xml,%3csvg width='100%25' height='100%25' xmlns='http://www.w3.org/2000/svg'%3e%3crect width='100%25' height='100%25' fill='none' rx='0' ry='0' stroke='black' stroke-width='4' stroke-dasharray='15%2c 15%2c 1' stroke-dashoffset='0' stroke-linecap='square'/%3e%3c/svg%3e");
+        }
+
+        /* Copyright Symbol */
+        .copyright {
+            display: inline-block;
+            border: 2px solid currentColor;
+            border-radius: 50%;
+            width: 1.2em;
+            height: 1.2em;
+            text-align: center;
+            line-height: 1.1em;
+            font-size: 0.8em;
+            margin-left: 2px;
+        }
+
+        /* Glitch Animation for text */
+        .glitch-hover:hover {
+            animation: glitch 0.3s cubic-bezier(.25, .46, .45, .94) both infinite;
+            color: var(--basquiat-red);
+        }
+
+        @keyframes glitch {
+            0% { transform: translate(0) }
+            20% { transform: translate(-2px, 2px) }
+            40% { transform: translate(-2px, -2px) }
+            60% { transform: translate(2px, 2px) }
+            80% { transform: translate(2px, -2px) }
+            100% { transform: translate(0) }
+        }
+
+        /* Gallery Frame Effects */
+        .museum-frame {
+            box-shadow: 15px 15px 30px rgba(0,0,0,0.3), inset 0 0 20px rgba(0,0,0,0.2);
+            border: 10px solid #222;
+            position: relative;
+            background: #fff;
+            transition: transform 0.3s ease;
+            display: block;
+            overflow: hidden;
+        }
+        
+        .museum-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .museum-frame::before {
+            content: '';
+            position: absolute;
+            top: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 4px;
+            height: 20px;
+            background: #444; /* Wire */
+            z-index: -1;
+        }
+        .museum-frame:hover {
+            transform: scale(1.02);
+            box-shadow: 20px 20px 40px rgba(0,0,0,0.4);
+            z-index: 30;
+        }
+
+        .plaque {
+            background: #e8e8e8;
+            padding: 8px;
+            box-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+            font-family: 'Arial', sans-serif;
+            font-size: 0.7rem;
+            max-width: 150px;
+            margin-top: 10px;
+            border-left: 2px solid #666;
+        }
+    </style>
+</head>
+<body class="relative min-h-screen">
+
+    <!-- Texture Overlay -->
+    <div class="texture-overlay"></div>
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 right-0 p-6 z-40">
+        <a href="#gallery" class="font-bold hover:underline decoration-wavy decoration-red-500 bg-white/50 px-4 py-2">VISIT GALLERY</a>
+    </nav>
+
+    <!-- Header Section -->
+    <header class="min-h-screen flex flex-col items-center justify-center relative p-4 overflow-hidden">
+        <div class="absolute top-1/4 left-1/4 w-64 h-64 bg-yellow-400 rounded-full mix-blend-multiply filter blur-xl opacity-70 animate-pulse"></div>
+        <div class="absolute bottom-1/4 right-1/4 w-72 h-72 bg-blue-400 rounded-full mix-blend-multiply filter blur-xl opacity-70"></div>
+        
+        <div class="z-20 text-center relative">
+            <svg class="crown-svg w-32 h-32 md:w-48 md:h-48 mx-auto mb-6" viewBox="0 0 100 100">
+                <path d="M10,70 L10,30 L30,50 L50,10 L70,50 L90,30 L90,70 Z" />
+            </svg>
+            
+            <h1 class="text-6xl md:text-9xl font-black tracking-tighter leading-none mb-4 glitch-hover cursor-default">
+                ROYALTY<br>HEROISM<br>STREETS
+            </h1>
+            
+            <p class="text-xl md:text-2xl handwritten mt-4 bg-black text-white inline-block px-4 py-1 transform rotate-1">
+                A Jean-Michel Basquiat Tribute
+            </p>
+            
+            <div class="mt-12 text-sm font-bold border-t-2 border-black pt-4 inline-block">
+                DESIGNED BY JAKUB WRONA<br>
+                <span class="opacity-50">Pd 4 Art</span>
+            </div>
+        </div>
+        
+        <div class="absolute bottom-10 left-0 w-full text-center animate-bounce z-20">
+            <p class="text-xs uppercase tracking-widest">Scroll to Discover</p>
+            <div class="text-4xl">↓</div>
+        </div>
+    </header>
+
+    <section class="py-20 px-6 md:px-20 max-w-7xl mx-auto grid md:grid-cols-2 gap-12 items-center">
+        <div class="collage-item p-6 bg-white transform -rotate-1 relative group">
+            <div class="absolute -top-4 -left-4 w-full h-full border-4 border-red-500 z-0"></div>
+            <div class="w-full h-80 bg-stone-900 flex items-center justify-center relative overflow-hidden z-10">
+                <div class="text-6xl text-white font-['Permanent_Marker'] opacity-20 absolute top-10 left-10">SAMO©</div>
+                <div class="text-6xl text-white font-['Permanent_Marker'] opacity-20 absolute bottom-10 right-10">SAMO©</div>
+                <div class="text-center p-8 border-4 border-white">
+                    <h3 class="text-white text-4xl mb-2">ORIGIN</h3>
+                    <p class="text-gray-300 font-mono text-sm">Lower East Side, NYC<br>Late 1970s</p>
+                </div>
+            </div>
+            <div class="mt-4 font-bold text-center uppercase tracking-widest text-sm text-gray-500">Fig 1. The Beginning</div>
+        </div>
+
+        <div>
+            <h2 class="text-5xl mb-6 relative inline-block">
+                The Radiant Child
+                <span class="absolute -bottom-2 left-0 w-full h-4 bg-yellow-300 -z-10 transform -rotate-1"></span>
+            </h2>
+            <p class="text-lg leading-relaxed mb-6 font-medium">
+                Jean-Michel Basquiat (1960–1988) emerged from the "punk" scene in New York City as a gritty, street-smart graffiti artist using the tag <span class="font-bold bg-black text-white px-1">SAMO©</span> (Same Old Sh*t).
+            </p>
+            <p class="text-lg leading-relaxed mb-6 border-l-4 border-black pl-4">
+                His transition from homeless street artist to the darling of the 1980s art market was explosive. He didn't just paint on canvas; he painted on doors, refrigerators, and tires. His work was a frantic mix of <span class="handwritten text-red-600 font-bold">dichotomies</span>: wealth vs. poverty, integration vs. segregation, and inner versus outer experience.
+            </p>
+            <div class="flex gap-4">
+                <span class="px-4 py-2 border-2 border-black rounded-full font-bold hover:bg-black hover:text-white transition">#NeoExpressionism</span>
+                <span class="px-4 py-2 border-2 border-black rounded-full font-bold hover:bg-black hover:text-white transition">#NYC</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Educational Section: The Three Pillars -->
+    <section class="py-20 bg-white relative">
+        <div class="absolute top-0 left-0 w-full h-4 bg-black"></div>
+        
+        <div class="max-w-7xl mx-auto px-6">
+            <h2 class="text-center text-6xl mb-16 uppercase">
+                <span class="scratchy-text text-white z-10">Decoding</span> The Chaos
+            </h2>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Card 1: The Crown -->
+                <div class="scribble-box p-8 hover:bg-yellow-50 transition duration-300 group">
+                    <div class="h-16 w-16 mb-4 flex items-center justify-center">
+                        <svg viewBox="0 0 50 50" class="w-full h-full stroke-black fill-none stroke-[3] group-hover:stroke-yellow-500 transition">
+                            <path d="M5,40 L5,15 L15,25 L25,5 L35,25 L45,15 L45,40 Z" />
+                        </svg>
+                    </div>
+                    <h3 class="text-3xl mb-4">The Crown</h3>
+                    <p class="text-sm leading-relaxed">
+                        Basquiat famously used a three-pointed crown. This wasn't just decoration. It was a tool of elevation. He used it to depict Black men, specifically jazz musicians like Charlie Parker and athletes like Sugar Ray Robinson, as <span class="font-bold">Kings</span> and <span class="font-bold">Saints</span>. In a largely white art world, he crowned himself and his heroes.
+                    </p>
+                </div>
+
+                <!-- Card 2: Anatomy -->
+                <div class="scribble-box p-8 hover:bg-red-50 transition duration-300 group">
+                    <div class="h-16 w-16 mb-4 flex items-center justify-center">
+                        <svg viewBox="0 0 50 50" class="w-full h-full stroke-black fill-none stroke-[3] group-hover:stroke-red-500 transition">
+                            <path d="M15,10 C15,5 35,5 35,10 L35,30 C35,45 15,45 15,30 Z" />
+                            <path d="M20,20 L20,30" />
+                            <path d="M30,20 L30,30" />
+                            <circle cx="18" cy="15" r="2" fill="black"/>
+                            <circle cx="32" cy="15" r="2" fill="black"/>
+                            <path d="M20,35 L30,35" stroke-width="1"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-3xl mb-4">Anatomy</h3>
+                    <p class="text-sm leading-relaxed">
+                        At age 7, Jean-Michel was hit by a car. While recovering, his mother gave him a copy of <em class="font-serif">Gray's Anatomy</em>. This book became a lifelong influence. His paintings deconstruct the body, showing skulls, teeth, and bones, representing the vulnerability of the human form, specifically the Black body in America.
+                    </p>
+                </div>
+
+                <!-- Card 3: Text & Copyright -->
+                <div class="scribble-box p-8 hover:bg-blue-50 transition duration-300 group">
+                    <div class="h-16 w-16 mb-4 flex items-center justify-center text-4xl font-['Permanent_Marker'] group-hover:text-blue-500 transition">
+                        ©
+                    </div>
+                    <h3 class="text-3xl mb-4">Text & Logic</h3>
+                    <p class="text-sm leading-relaxed">
+                        He crossed out words so you would see them more. <br><br>
+                        <span class="line-through decoration-2 decoration-red-500">OBSCURE</span><br>
+                        "I cross out words so you will see them more: the fact that they are obscured makes you want to read them." It was a game of psychology, copyrighting phrases to claim ownership over language itself.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- THE GALLERY -->
+    <section id="gallery" class="py-24 bg-stone-100 border-t-8 border-black relative overflow-hidden">
+        <div class="absolute top-0 right-0 w-full h-full opacity-5 pointer-events-none" style="background-image: radial-gradient(#000 1px, transparent 1px); background-size: 20px 20px;"></div>
+
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex flex-col items-center mb-16 text-center">
+                <span class="bg-black text-white px-4 py-1 font-mono text-sm transform -rotate-2 mb-2">NOW SHOWING</span>
+                <h2 class="text-6xl md:text-7xl mb-4">THE DIGITAL GALLERY</h2>
+                <p class="font-mono max-w-2xl">A curated selection of works representing the Neo-Expressionist art.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-16">
+                <!-- Art Piece 1 -->
+                <div class="flex flex-col items-center">
+                    <div class="museum-frame w-full aspect-[3/4]">
+                        <img src="https://iili.io/q9FNYEQ.jpg" alt="Irony of Negro Policeman">
+                    </div>
+                    <div class="plaque">
+                        <strong>Irony of Negro Policeman</strong><br>
+                        1981<br>
+                        Acrylic and oilstick on wood<br>
+                        <em class="text-gray-600">Critique of institutional power.</em>
+                    </div>
+                </div>
+
+                <!-- Art Piece 2 -->
+                <div class="flex flex-col items-center mt-12 md:mt-0">
+                    <div class="museum-frame w-full aspect-square">
+                        <img src="https://iili.io/q9F8OmP.md.jpg" alt="Untitled Skull">
+                    </div>
+                    <div class="plaque">
+                        <strong>Untitled (Skull)</strong><br>
+                        1981<br>
+                        Acrylic and oilstick on canvas<br>
+                        <em class="text-gray-600">Inner vs Outer experience.</em>
+                    </div>
+                </div>
+
+                <!-- Art Piece 3 -->
+                <div class="flex flex-col items-center">
+                    <div class="museum-frame w-full aspect-[4/3]">
+                        <img src="https://iili.io/q9FrKQt.md.jpg" alt="Hollywood Africans">
+                    </div>
+                    <div class="plaque">
+                        <strong>Hollywood Africans</strong><br>
+                        1983<br>
+                        Acrylic and oilstick on canvas<br>
+                        <em class="text-gray-600">Stereotypes in media.</em>
+                    </div>
+                </div>
+
+                <!-- Art Piece 4 -->
+                <div class="flex flex-col items-center">
+                    <div class="museum-frame w-full aspect-[3/4]">
+                        <img src="https://iili.io/q9FiTle.jpg" alt="Bird on Money">
+                    </div>
+                    <div class="plaque">
+                        <strong>Bird on Money</strong><br>
+                        1981<br>
+                        Acrylic and oil paint on canvas<br>
+                        <em class="text-gray-600">Tribute to Charlie Parker.</em>
+                    </div>
+                </div>
+
+                <!-- Art Piece 5: Philistines Title + Dustheads Image -->
+                <div class="flex flex-col items-center mt-12 md:mt-0">
+                    <div class="museum-frame w-full aspect-square">
+                        <img src="https://iili.io/q9Pw7dQ.md.jpg" alt="Philistines">
+                    </div>
+                    <div class="plaque">
+                        <strong>Philistines</strong><br>
+                        1982<br>
+                        Acrylic and crayon on canvas<br>
+                        <em class="text-gray-600">Intruders in the art world.</em>
+                    </div>
+                </div>
+
+                <!-- Art Piece 6: Dustheads Title + Philistines Image -->
+                <div class="flex flex-col items-center">
+                    <div class="museum-frame w-full aspect-[4/3]">
+                        <img src="https://iili.io/q9F8OmP.md.jpg" alt="Dustheads">
+                    </div>
+                    <div class="plaque">
+                        <strong>Dustheads</strong><br>
+                        1982<br>
+                        Acrylic and oilstick on canvas<br>
+                        <em class="text-gray-600">Raw energy and chemical chaos.</em>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-20 px-6 max-w-7xl mx-auto">
+        <div class="flex flex-col md:flex-row gap-12">
+            <div class="md:w-1/3">
+                <h2 class="text-5xl sticky top-24 leading-tight">
+                    "I am not a black artist. I am an artist."
+                </h2>
+                <div class="mt-8 handwritten text-gray-500 sticky top-52">
+                    - Jean-Michel Basquiat<span class="copyright">c</span>
+                </div>
+            </div>
+            
+            <div class="md:w-2/3 space-y-12">
+                <!-- Art Piece Analysis 1 -->
+                <div class="bg-black p-4 transform rotate-1 text-white shadow-[8px_8px_0px_#fce762]">
+                    <div class="border-2 border-white p-6">
+                        <div class="flex justify-between items-end border-b border-gray-600 pb-4 mb-4">
+                            <h4 class="text-2xl font-['Permanent_Marker'] text-yellow-300">TECHNIQUE: THE REMIX</h4>
+                            <span class="font-mono text-xs">OIL STICK / ACRYLIC / SPRAY</span>
+                        </div>
+                        <p class="font-mono text-sm leading-loose">
+                            Basquiat worked on multiple canvases at once. He was like a DJ, sampling from history books, menus, television, and music. His canvas was a "screen" where data collided. Notice the frantic energy? That is the sound of New York City visualized.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Art Piece Analysis 2 -->
+                <div class="bg-white p-4 transform -rotate-1 shadow-[8px_8px_0px_#ff3c38] border-2 border-black">
+                    <div class="border-2 border-black p-6">
+                         <div class="flex justify-between items-end border-b border-black pb-4 mb-4">
+                            <h4 class="text-2xl font-['Permanent_Marker'] text-red-500">COLOR THEORY</h4>
+                            <span class="font-mono text-xs">PRIMARY / RAW</span>
+                        </div>
+                        <p class="font-mono text-sm leading-loose">
+                            He didn't mix colors to make them polite. He used unmixed color directly from the tube or stick. Strong reds, yellows, and blues sit against stark blacks. This creates a visual vibration, an urgency that demands attention. It feels like a warning sign.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-black text-white py-20 px-6 relative overflow-hidden">
+        <div class="absolute top-0 left-0 w-full h-full opacity-10 pointer-events-none">
+            <div class="text-[20vw] leading-none font-bold break-all opacity-20 select-none">
+                AAAAAA EEEEEEE OOOOO
+            </div>
+        </div>
+
+        <div class="max-w-4xl mx-auto text-center relative z-20">
+            <h2 class="text-6xl md:text-8xl font-['Permanent_Marker'] text-yellow-400">
+                JAKUB WRONA<span class="copyright align-top text-4xl">c</span>
+            </h2>
+        </div>
+    </footer>
+
+    <script>
+        // Subtle parallax effect for crown
+        document.addEventListener('mousemove', (e) => {
+            const shapes = document.querySelectorAll('.crown-svg');
+            const x = (window.innerWidth - e.pageX * 2) / 100;
+            const y = (window.innerHeight - e.pageY * 2) / 100;
+            
+            shapes.forEach(shape => {
+                shape.style.transform = `translateX(${x}px) translateY(${y}px)`;
+            });
+        });
+    </script>
+</body>
+</html>
